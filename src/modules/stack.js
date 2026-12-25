@@ -53,7 +53,7 @@ export class StackManager {
           </div>
           <div class="stack-text">
             <span class="stack-name">${item.name}</span>
-            <span class="stack-desc">${item.desc}</span>
+            <span class="stack-desc">${item.desc[this.i18n?.currentLang] ?? item.desc.en}</span>
           </div>
         </li>
       `

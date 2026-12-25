@@ -2,6 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import { syncMusic } from './scripts/sync-music.js'
+import { translations } from './src/data/i18n.js'
+import { renderProjects } from './src/modules/projects.js'
+import { renderHomelabFilters, renderHomelabMap } from './src/modules/homelab.js'
 
 function collectIconNames(root) {
   const srcDir = path.join(root, 'src')
@@ -45,6 +48,19 @@ export default defineConfig({
             syncMusic()
           }
         })
+      }
+    },
+    {
+      name: 'prerender-sections',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          const t = key => translations.en[key] ?? key
+          return html
+            .replace('<!--projects-->', () => renderProjects('en', t))
+            .replace('<!--homelab-filters-->', () => renderHomelabFilters('all', t))
+            .replace('<!--homelab-map-->', () => renderHomelabMap('en', t))
+        }
       }
     },
     {

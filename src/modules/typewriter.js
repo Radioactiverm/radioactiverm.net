@@ -60,6 +60,8 @@ export class TypewriterManager {
     }
 
     if (this.prefixEl && this.textEl && this.prefixEl.textContent.trim()) {
+      this.prefixEl.textContent = items[0].prefix
+      this.textEl.textContent = items[0].text
       this.phase = 'pausing'
       this.timeoutId = setTimeout(() => {
         this.phase = 'deleting-text'

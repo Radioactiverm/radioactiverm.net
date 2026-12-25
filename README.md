@@ -1,7 +1,7 @@
 ---
 title: "radioactiverm.net"
 date: 2026-10-25
-updated: 2026-10-25
+updated: 2026-12-25
 status: active
 tags:
   - project
@@ -28,7 +28,10 @@ npm run build
 npm run preview
 ```
 
-## Documentation & Notes
-- Detailed Architecture: [[docs/overview|System & Architecture Overview]]
-- Deployment Rules: [[GEMINI|Server Deployment & Rules]]
-- Master Index: [[../../Projects-Dashboard|Projects Dashboard]]
+## Where things live
+- `src/data/projects.js`: featured projects. Only list projects with a public link.
+- `src/data/homelab.js`: homelab map. The file is public, so leave out addresses, ports and admin hostnames.
+- `src/data/stack.js`: tech stack
+- `src/data/i18n.js`: English and Czech texts
+
+Projects and the homelab map are written into `index.html` at build time, so there is only one copy to edit.

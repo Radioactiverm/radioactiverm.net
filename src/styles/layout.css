@@ -77,6 +77,26 @@
   color: var(--md-sys-color-primary);
 }
 
+.top-nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.top-nav a {
+  padding: 10px 14px;
+  border-radius: var(--shape-full);
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--dur-medium) var(--ease-standard), color var(--dur-medium) var(--ease-standard);
+}
+
+.top-nav a:hover {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
 .telemetry {
   display: flex;
   align-items: center;
@@ -489,6 +509,10 @@
 }
 
 @media (max-width: 768px) {
+  .top-nav {
+    display: none;
+  }
+
   .clock-chip {
     display: none;
   }

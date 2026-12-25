@@ -12,7 +12,7 @@ import { GitHubManager } from './modules/github.js'
 import { LanyardManager } from './modules/lanyard.js'
 import { MusicPlayer } from './modules/player.js'
 import { StackManager } from './modules/stack.js'
-import { TerminalManager } from './modules/terminal.js'
+import { HomelabManager } from './modules/homelab.js'
 import { ProjectsManager } from './modules/projects.js'
 import { InteractionsManager } from './modules/interactions.js'
 import { TypewriterManager } from './modules/typewriter.js'
@@ -57,7 +57,8 @@ function initApp() {
   try { projects = new ProjectsManager(i18n) } catch {}
   let stack
   try { stack = new StackManager(i18n) } catch {}
-  try { new TerminalManager() } catch {}
+  let homelab
+  try { homelab = new HomelabManager(i18n) } catch {}
   let telemetry
   try { telemetry = new TelemetryManager(i18n) } catch {}
   let typewriter
@@ -66,10 +67,11 @@ function initApp() {
   try { renderInterests() } catch {}
 
   let interactions
+  let github
   afterFirstPaint([
     () => { interactions = new InteractionsManager(i18n) },
     () => new LanyardManager(i18n),
-    () => new GitHubManager(i18n),
+    () => { github = new GitHubManager(i18n) },
     () => new MusicPlayer(i18n)
   ])
 
@@ -77,7 +79,10 @@ function initApp() {
     i18n.onChange(() => {
       try { typewriter?.handleLangChange() } catch {}
       try { projects?.render() } catch {}
+      try { homelab?.render() } catch {}
       try { stack?.renderFilters() } catch {}
+      try { stack?.renderItems() } catch {}
+      try { github?.handleLangChange() } catch {}
       try { telemetry?.updateClock() } catch {}
       try { interactions?.initCardSpotlights() } catch {}
       try { interactions?.initScrollReveals() } catch {}

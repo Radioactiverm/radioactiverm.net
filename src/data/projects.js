@@ -2,77 +2,49 @@ export const projects = [
   {
     id: 'kdejebus',
     title: 'KdeJeBus.cz',
-    desc: 'Live Czech public transit tracker map. Visualizes real-time vehicle GPS positions, line delays, route timetables, and vehicle telemetry with sub-second responsiveness.',
-    descCs: 'Živá mapa veřejné dopravy v ČR. Zobrazuje polohy vozidel v reálném čase, aktuální zpoždění, jízdní řády a telemetrii s minimální latencí.',
-    tags: ['Next.js', 'Leaflet', 'Transit API', 'TypeScript', 'PWA'],
-    liveUrl: 'https://kdejebus.cz',
-    repoUrl: 'https://github.com/Radioactiverm',
+    desc: {
+      en: 'Live public transport map for the Vysočina region, plus trains across the whole Czech Republic. Shows where your bus, trolleybus or train is right now and how late it runs, with stop departures, a connection finder and delay alerts.',
+      cs: 'Živá mapa veřejné dopravy na Vysočině a vlaků v celé ČR. Ukáže, kde je právě váš autobus, trolejbus nebo vlak a jaké má zpoždění, k tomu odjezdy ze zastávek, vyhledávač spojení a hlídání zpoždění.'
+    },
+    tags: ['JavaScript', 'MapLibre GL', 'Real-time data', 'OpenStreetMap'],
+    links: [{ href: 'https://kdejebus.cz', key: 'projects.visit' }],
     tone: 'tone-primary',
-    span: 7,
-    spanMd: 6,
+    span: 12,
     icon: 'directions_bus',
-    badge: 'ONLINE',
-    badgeState: 'online',
+    badge: 'projects.live',
+    live: true,
     isTransit: true
   },
   {
-    id: 'dpmj-api',
-    title: 'dpmj-api',
-    desc: 'Reverse-engineered API docs and clients for Jihlava transit (DPMJ). Bridges digital VHF/UHF MotoTRBO radio packets and ArcGIS REST MapServer into JSON feeds.',
-    descCs: 'Dokumentace a reverzní inženýrství API pro MHD Jihlava (DPMJ). Propojuje rádiovou telemetrii MotoTRBO a ArcGIS MapServer do přehledného JSON rozhraní.',
-    tags: ['ArcGIS REST', 'Python', 'Reverse Engineering', 'Open Data'],
-    liveUrl: 'https://github.com/Radioactiverm/dpmj-api',
-    repoUrl: 'https://github.com/Radioactiverm/dpmj-api',
+    id: 'materialboard',
+    title: 'MaterialBoard',
+    desc: {
+      en: 'Soundboard and voice changer for Linux with its own virtual microphone, so it works in Discord, games and OBS. Written entirely in Rust, with global hotkeys, a 5-band equaliser and packages for Debian, Fedora, openSUSE and Arch.',
+      cs: 'Soundboard a měnič hlasu pro Linux s vlastním virtuálním mikrofonem, takže funguje v Discordu, hrách i OBS. Celý napsaný v Rustu, s globálními zkratkami, pětipásmovým ekvalizérem a balíčky pro Debian, Fedoru, openSUSE a Arch.'
+    },
+    tags: ['Rust', 'PipeWire', 'Slint', 'Material 3', 'GPL-3.0'],
+    links: [
+      { href: 'https://github.com/Radioactiverm/MaterialBoard/releases/latest', key: 'projects.download' },
+      { href: 'https://github.com/Radioactiverm/MaterialBoard', key: 'projects.code' }
+    ],
     tone: 'tone-secondary',
-    span: 5,
-    spanMd: 6,
-    icon: 'hub',
-    badge: 'ACTIVE',
-    badgeState: 'repo'
-  },
-  {
-    id: 'homelab',
-    title: 'Proxmox & Home Assistant Lab',
-    desc: 'Two Proxmox VE nodes running LXC containers for my sites, Pterodactyl game servers and Immich, published through Cloudflare Tunnel. Home Assistant, Zigbee2MQTT and AdGuard Home run on a Raspberry Pi.',
-    descCs: 'Dva uzly Proxmox VE s LXC kontejnery pro moje weby, herní servery Pterodactyl a Immich, zveřejněné přes Cloudflare Tunnel. Home Assistant, Zigbee2MQTT a AdGuard Home běží na Raspberry Pi.',
-    tags: ['Proxmox VE', 'Home Assistant', 'Cloudflare Tunnel', 'Pterodactyl', 'Zigbee'],
-    liveUrl: 'https://radioactiverm.net',
-    repoUrl: 'https://github.com/Radioactiverm',
-    tone: '',
     span: 6,
-    spanMd: 6,
-    icon: 'router',
-    badge: 'HOMELAB',
-    badgeState: 'online'
+    icon: 'graphic_eq',
+    badge: 'projects.openSource'
   },
   {
-    id: 'wled-iot',
-    title: 'ESP32 & WLED Hardware Builds',
-    desc: 'Custom PCB and microcontroller builds running WLED firmware and ESPHome. Features level shifters, noise filtering, addressable WS2812B strips, and sensor nodes.',
-    descCs: 'Vlastní zapojení mikrokontrolerů s firmwarem WLED a ESPHome. Převodníky logických úrovní, filtrace šumu, adresovatelné LED pásky a senzorické sondy.',
-    tags: ['ESP32', 'WLED', 'ESPHome', 'Electronics', 'Soldering'],
-    liveUrl: 'https://github.com/Radioactiverm',
-    repoUrl: 'https://github.com/Radioactiverm',
+    id: 'elektrohelper',
+    title: 'ElektroHelper',
+    desc: {
+      en: 'Free study site for apprentice electricians, in Czech. Interactive contactor circuits that show where the current flows, a three-phase motor simulator with protection devices, calculators and flashcards.',
+      cs: 'Studijní web zdarma pro budoucí elektrikáře. Interaktivní schémata stykačového ovládání, na kterých je vidět, kudy teče proud, simulátor třífázového motoru s jištěním, výpočty a kartičky na procvičování.'
+    },
+    tags: ['Simulator', 'Interactive schematics', 'Education'],
+    links: [{ href: 'https://ele.radioactiverm.net', key: 'projects.visit' }],
     tone: 'tone-tertiary',
     span: 6,
-    spanMd: 6,
-    icon: 'developer_board',
-    badge: 'HARDWARE',
-    badgeState: 'hardware'
-  },
-  {
-    id: 'flipper-fsociety',
-    title: 'flipper-fsociety-asset-pack',
-    desc: 'Custom graphics, animations and icon pack for Flipper Zero inspired by Mr. Robot and the Fsociety aesthetic, optimized for the 128x64 monochromatic display.',
-    descCs: 'Balíček animací, ikon a grafických podkladů pro Flipper Zero inspirovaný seriálem Mr. Robot a estetikou Fsociety, navržený pro 128x64 LCD.',
-    tags: ['Flipper Zero', 'Pixel Art', 'C', 'Asset Pack'],
-    liveUrl: 'https://github.com/Radioactiverm/flipper-fsociety-asset-pack',
-    repoUrl: 'https://github.com/Radioactiverm/flipper-fsociety-asset-pack',
-    tone: '',
-    span: 12,
-    spanMd: 6,
-    icon: 'videogame_asset',
-    badge: 'STABLE',
-    badgeState: 'repo'
+    icon: 'electrical_services',
+    badge: 'projects.live',
+    live: true
   }
 ]

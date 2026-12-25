@@ -1,33 +1,22 @@
-const CACHE_KEY = 'rm:github:cache'
+const CACHE_KEY = 'rm:github:cache:v2'
 const CACHE_TTL = 10 * 60 * 1000
 
-const FALLBACK_DATA = {
-  repos: 4,
-  stars: 4,
-  followers: 0,
-  since: '2020',
-  heat: [0, 0, 1, 0, 0, 2, 0, 0, 3, 1, 0, 0, 4, 2, 0, 1, 0, 0, 5, 2, 0, 0, 3, 1, 0, 2, 4, 6, 2, 5],
-  feed: [
-    {
-      type: 'PushEvent',
-      repo: 'Radioactiverm/radioactiverm.net',
-      time: 'Recently',
-      title: 'Material 3 Expressive redesign'
-    },
-    {
-      type: 'PushEvent',
-      repo: 'Radioactiverm/dpmj-api',
-      time: '1 week ago',
-      title: 'Update transit telemetry parser'
-    },
-    {
-      type: 'CreateEvent',
-      repo: 'Radioactiverm/flipper-fsociety-asset-pack',
-      time: 'Last year',
-      title: 'Release asset pack for Flipper Zero'
-    }
-  ]
+const EMPTY_DATA = { repos: '–', stars: '–', followers: '–', since: '2020', heat: new Array(30).fill(0), feed: [] }
+
+const EVENTS = {
+  PushEvent: { key: 'gh.event.push', icon: 'commit' },
+  CreateEvent: { key: 'gh.event.create', icon: 'add_circle' },
+  ReleaseEvent: { key: 'gh.event.release', icon: 'new_releases' },
+  WatchEvent: { key: 'gh.event.star', icon: 'star' },
+  ForkEvent: { key: 'gh.event.fork', icon: 'fork_right' },
+  PullRequestEvent: { key: 'gh.event.pr', icon: 'merge' },
+  IssuesEvent: { key: 'gh.event.issue', icon: 'adjust' },
+  IssueCommentEvent: { key: 'gh.event.issue', icon: 'adjust' }
 }
+const OTHER_EVENT = { key: 'gh.event.other', icon: 'commit' }
+
+const escapeHtml = value =>
+  String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch])
 
 export class GitHubManager {
   constructor(i18n) {
@@ -87,16 +76,16 @@ export class GitHubManager {
       const [userRes, reposRes, eventsRes] = await Promise.all([
         fetch('https://api.github.com/users/Radioactiverm'),
         fetch('https://api.github.com/users/Radioactiverm/repos?per_page=100&sort=updated'),
-        fetch('https://api.github.com/users/Radioactiverm/events/public?per_page=30')
+        fetch('https://api.github.com/users/Radioactiverm/events/public?per_page=100')
       ])
 
-      if (userRes.status === 403 || reposRes.status === 403) {
+      if ([403, 429].includes(userRes.status) || [403, 429].includes(reposRes.status)) {
         if (cached && cached.data) {
           this.render(cached.data)
           this.setCardState('limited', 'gh.limited')
           return
         }
-        this.render(FALLBACK_DATA)
+        this.render(EMPTY_DATA)
         this.setCardState('limited', 'gh.limited')
         return
       }
@@ -111,7 +100,7 @@ export class GitHubManager {
 
       const totalStars = Array.isArray(reposData)
         ? reposData.reduce((acc, r) => acc + (r.stargazers_count || 0), 0)
-        : FALLBACK_DATA.stars
+        : EMPTY_DATA.stars
 
       const sinceYear = userData.created_at ? new Date(userData.created_at).getFullYear().toString() : '2020'
 
@@ -119,9 +108,9 @@ export class GitHubManager {
       const feed = this.processEventsFeed(eventsData)
 
       const payload = {
-        repos: userData.public_repos ?? FALLBACK_DATA.repos,
+        repos: userData.public_repos ?? EMPTY_DATA.repos,
         stars: totalStars,
-        followers: userData.followers ?? FALLBACK_DATA.followers,
+        followers: userData.followers ?? EMPTY_DATA.followers,
         since: sinceYear,
         heat,
         feed
@@ -135,7 +124,7 @@ export class GitHubManager {
         this.render(cached.data)
         this.setCardState('cached', 'gh.cached')
       } else {
-        this.render(FALLBACK_DATA)
+        this.render(EMPTY_DATA)
         this.setCardState('offline', 'gh.offline')
       }
     }
@@ -157,55 +146,40 @@ export class GitHubManager {
       })
     }
 
-    const hasAny = counts.some(c => c > 0)
-    return hasAny ? counts : FALLBACK_DATA.heat
+    return counts
   }
 
   processEventsFeed(events) {
-    if (!Array.isArray(events) || events.length === 0) {
-      return FALLBACK_DATA.feed
-    }
-
-    const items = []
-    for (const ev of events) {
-      if (items.length >= 3) break
-      let title = ''
-      if (ev.type === 'PushEvent' && ev.payload && ev.payload.commits && ev.payload.commits.length > 0) {
-        title = ev.payload.commits[0].message.split('\n')[0]
-      } else if (ev.type === 'CreateEvent') {
-        title = `Created ${ev.payload.ref_type || 'repository'} ${ev.payload.ref || ''}`
-      } else if (ev.type === 'WatchEvent') {
-        title = 'Starred repository'
-      } else {
-        title = ev.type.replace('Event', '')
-      }
-
-      items.push({
+    if (!Array.isArray(events)) return []
+    return events
+      .filter(ev => ev.repo?.name)
+      .slice(0, 3)
+      .map(ev => ({
         type: ev.type,
-        repo: ev.repo ? ev.repo.name : 'Radioactiverm',
-        time: this.formatRelativeTime(ev.created_at),
-        title
-      })
-    }
-
-    return items.length > 0 ? items : FALLBACK_DATA.feed
+        repo: ev.repo.name,
+        at: ev.created_at,
+        detail:
+          ev.type === 'ReleaseEvent'
+            ? ev.payload?.release?.tag_name || ''
+            : (ev.payload?.ref || ev.payload?.ref_type || '').replace('refs/heads/', '')
+      }))
   }
 
   formatRelativeTime(iso) {
-    if (!iso) return ''
-    const diff = Date.now() - new Date(iso).getTime()
-    const sec = Math.floor(diff / 1000)
-    const min = Math.floor(sec / 60)
-    const hr = Math.floor(min / 60)
-    const day = Math.floor(hr / 24)
+    const min = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000))
+    const format = new Intl.RelativeTimeFormat(this.i18n.currentLang, { numeric: 'auto', style: 'short' })
+    if (min < 60) return format.format(-min, 'minute')
+    if (min < 1440) return format.format(-Math.floor(min / 60), 'hour')
+    return format.format(-Math.floor(min / 1440), 'day')
+  }
 
-    if (day > 0) return `${day}d ago`
-    if (hr > 0) return `${hr}h ago`
-    if (min > 0) return `${min}m ago`
-    return 'just now'
+  handleLangChange() {
+    if (this.data) this.render(this.data)
+    if (this.stateKey) this.setCardState(this.card?.dataset.state, this.stateKey)
   }
 
   render(data) {
+    this.data = data
     if (this.reposEl) {
       this.reposEl.textContent = data.repos.toString()
       this.reposEl.classList.remove('skeleton')
@@ -234,29 +208,28 @@ export class GitHubManager {
     }
 
     if (this.feedContainer && Array.isArray(data.feed)) {
-      this.feedContainer.innerHTML = data.feed
-        .map(item => {
-          let icon = 'commit'
-          if (item.type === 'CreateEvent') icon = 'add_circle'
-          else if (item.type === 'WatchEvent') icon = 'star'
-
-          const repoShort = item.repo.replace('Radioactiverm/', '')
-          return `
+      this.feedContainer.innerHTML = data.feed.length
+        ? data.feed
+            .map(item => {
+              const event = EVENTS[item.type] ?? OTHER_EVENT
+              const title = this.i18n.t(event.key).replace('{0}', item.detail || '').trim()
+              return `
           <li>
-            <span class="gh-feed-icon"><span class="ms" aria-hidden="true">${icon}</span></span>
+            <span class="gh-feed-icon"><span class="ms" aria-hidden="true">${event.icon}</span></span>
             <span class="gh-feed-text">
-              <b><a href="https://github.com/${item.repo}" target="_blank" rel="noopener noreferrer">${repoShort}</a></b>
-              <span>${item.title}</span>
+              <b><a href="https://github.com/${escapeHtml(item.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.repo.replace('Radioactiverm/', ''))}</a></b>
+              <span>${escapeHtml(title)}</span>
             </span>
-            <span class="gh-feed-time mono">${item.time}</span>
-          </li>
-        `
-        })
-        .join('')
+            <span class="gh-feed-time mono">${this.formatRelativeTime(item.at)}</span>
+          </li>`
+            })
+            .join('')
+        : `<li class="gh-feed-empty">${this.i18n.t('gh.noActivity')}</li>`
     }
   }
 
   setCardState(state, textKey) {
+    this.stateKey = textKey
     if (this.card) this.card.dataset.state = state
     if (this.stateText && this.i18n) {
       this.stateText.textContent = this.i18n.t(textKey) || state
