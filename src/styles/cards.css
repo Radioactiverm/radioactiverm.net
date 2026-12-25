@@ -1582,6 +1582,11 @@
   --btn-fg: var(--md-sys-color-tertiary-container);
 }
 
+.project-card[class*='tone-'] .btn-outlined {
+  --btn-fg: currentColor;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+
 .project-card .btn .ms {
   transition: transform var(--dur-medium) var(--ease-spring);
 }

@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import { syncMusic } from './scripts/sync-music.js'
+import { translations } from './src/data/i18n.js'
+import { renderProjects } from './src/modules/projects.js'
 
 function collectIconNames(root) {
   const srcDir = path.join(root, 'src')
@@ -45,6 +47,15 @@ export default defineConfig({
             syncMusic()
           }
         })
+      }
+    },
+    {
+      name: 'prerender-projects',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          return html.replace('<!--projects-->', () => renderProjects('en', key => translations.en[key] ?? key))
+        }
       }
     },
     {
