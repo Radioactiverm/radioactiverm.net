@@ -60,57 +60,5 @@ export const projects = [
     icon: 'electrical_services',
     badge: 'projects.live',
     badgeState: 'online'
-  },
-  {
-    id: 'homelab',
-    title: 'Proxmox &amp; Home Assistant Lab',
-    desc: 'Two Proxmox VE nodes running LXC containers for my sites, Pterodactyl game servers and Immich, published through Cloudflare Tunnel. Home Assistant, Zigbee2MQTT and AdGuard Home run on a Raspberry Pi.',
-    descCs: 'Dva uzly Proxmox VE s LXC kontejnery pro moje weby, herní servery Pterodactyl a Immich, zveřejněné přes Cloudflare Tunnel. Home Assistant, Zigbee2MQTT a AdGuard Home běží na Raspberry Pi.',
-    tags: ['Proxmox VE', 'Home Assistant', 'Cloudflare Tunnel', 'Pterodactyl', 'Zigbee'],
-    links: [{ href: 'https://github.com/Radioactiverm', key: 'projects.github' }],
-    tone: '',
-    span: 6,
-    icon: 'router',
-    badge: 'projects.homelab',
-    badgeState: 'online'
-  },
-  {
-    id: 'wled-iot',
-    title: 'ESP32 &amp; WLED Hardware Builds',
-    desc: 'Custom PCB and microcontroller builds running WLED firmware and ESPHome. Features level shifters, noise filtering, addressable WS2812B strips, and sensor nodes.',
-    descCs: 'Vlastní zapojení mikrokontrolerů s firmwarem WLED a ESPHome. Převodníky logických úrovní, filtrace šumu, adresovatelné LED pásky a senzorické sondy.',
-    tags: ['ESP32', 'WLED', 'ESPHome', 'Electronics', 'Soldering'],
-    links: [{ href: 'https://github.com/Radioactiverm', key: 'projects.github' }],
-    tone: 'tone-tertiary',
-    span: 6,
-    icon: 'developer_board',
-    badge: 'projects.hardware',
-    badgeState: 'hardware'
-  },
-  {
-    id: 'dpmj-api',
-    title: 'dpmj-api',
-    desc: 'Reverse-engineered API docs and clients for Jihlava transit (DPMJ). Bridges digital VHF/UHF MotoTRBO radio packets and ArcGIS REST MapServer into JSON feeds.',
-    descCs: 'Dokumentace a reverzní inženýrství API pro MHD Jihlava (DPMJ). Propojuje rádiovou telemetrii MotoTRBO a ArcGIS MapServer do přehledného JSON rozhraní.',
-    tags: ['ArcGIS REST', 'Python', 'Reverse Engineering', 'Open Data'],
-    links: [],
-    tone: 'tone-secondary',
-    span: 6,
-    icon: 'hub',
-    badge: 'projects.active',
-    badgeState: 'repo'
-  },
-  {
-    id: 'flipper-fsociety',
-    title: 'flipper-fsociety-asset-pack',
-    desc: 'Custom graphics, animations and icon pack for Flipper Zero inspired by Mr. Robot and the Fsociety aesthetic, optimized for the 128x64 monochromatic display.',
-    descCs: 'Balíček animací, ikon a grafických podkladů pro Flipper Zero inspirovaný seriálem Mr. Robot a estetikou Fsociety, navržený pro 128x64 LCD.',
-    tags: ['Flipper Zero', 'Pixel Art', 'C', 'Asset Pack'],
-    links: [],
-    tone: '',
-    span: 6,
-    icon: 'videogame_asset',
-    badge: 'projects.stable',
-    badgeState: 'repo'
   }
 ]
