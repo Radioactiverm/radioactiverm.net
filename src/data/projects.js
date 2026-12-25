@@ -10,7 +10,7 @@ export const projects = [
       { href: 'https://kdejebus.cz/android', key: 'projects.android' }
     ],
     tone: 'tone-primary',
-    span: 7,
+    span: 12,
     icon: 'directions_bus',
     badge: 'projects.live',
     badgeState: 'online',
@@ -27,7 +27,7 @@ export const projects = [
       { href: 'https://github.com/Radioactiverm/MaterialBoard', key: 'projects.code' }
     ],
     tone: 'tone-secondary',
-    span: 5,
+    span: 6,
     icon: 'graphic_eq',
     badge: 'projects.new',
     badgeState: 'repo'
@@ -47,18 +47,5 @@ export const projects = [
     icon: 'movie',
     badge: 'projects.new',
     badgeState: 'repo'
-  },
-  {
-    id: 'elektrohelper',
-    title: 'ElektroHelper',
-    desc: 'Study site for apprentice electricians, in Czech. Interactive contactor circuits that show where the current flows, a three-phase motor simulator with protection devices, calculators and flashcards.',
-    descCs: 'Studijní web pro budoucí elektrikáře. Interaktivní schémata stykačového ovládání, na kterých je vidět, kudy teče proud, simulátor třífázového motoru s jištěním, výpočty a kartičky na procvičování.',
-    tags: ['Node.js', 'SQLite', 'Simulator', 'Education'],
-    links: [{ href: 'https://ele.radioactiverm.net', key: 'projects.visit' }],
-    tone: '',
-    span: 6,
-    icon: 'electrical_services',
-    badge: 'projects.live',
-    badgeState: 'online'
   }
 ]
